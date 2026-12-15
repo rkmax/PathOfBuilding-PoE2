@@ -229,6 +229,24 @@ return {
 	},
 	{
 		["Act"] = 5,
+		["Description"] = "Act 5",
+		["Area"] = "The Cisterns",
+		["Info"] = "Restoring the Supply",
+		["Stat"] = "5% increased maximum Life",
+		["AreaLevel"] = 55,
+		["useConfig"] = true
+	},
+	{
+		["Act"] = 5,
+		["Description"] = "Act 5",
+		["Area"] = "Blighted Crypt",
+		["Info"] = "Heart of the Blight",
+		["Stat"] = "+40 to Spirit",
+		["AreaLevel"] = 58,
+		["useConfig"] = true
+	},
+	{
+		["Act"] = 5,
 		["Description"] = "Interlude 1",
 		["Area"] = "Wolvenhold",
 		["Info"] = "Oswin",
@@ -254,6 +272,7 @@ return {
 		["Info"] = "Molten Shrine",
 		["Stat"] = "5% increased maximum Life",
 		["AreaLevel"] = 61,
+		["defaultState"] = false,
 		["useConfig"] = true
 	},
 	{
@@ -280,6 +299,7 @@ return {
 		["Info"] = "Lythara",
 		["Stat"] = "+40 to Spirit",
 		["AreaLevel"] = 61,
+		["defaultState"] = false,
 		["useConfig"] = true
 	},
 	{

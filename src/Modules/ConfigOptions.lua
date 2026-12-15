@@ -77,7 +77,7 @@ local function addQuestModsRewardsConfigOptions(configSettings)
 				var = key,
 				label = label,
 				type = "check",
-				defaultState = true,
+				defaultState = quest.defaultState == nil or quest.defaultState,
 				tooltip = "^x88FFFF" .. quest.Info .. "^7\n" .. quest.Stat,
 				apply = function(val, modList, enemyModList)
 					applyModsFromString(source, quest.Stat, modList)

@@ -477,6 +477,13 @@ describe("TestConfig", function()
 
 				assert.are.equals("test", newConfigSet.placeholder.testPlaceholder)
 			end)
+
+			it("Exposes Act 5 quest rewards by default without double-counting Interlude stats", function()
+				assert.is_true(build.configTab.defaultState["questAct 5The CisternsRestoring the Supply"])
+				assert.is_true(build.configTab.defaultState["questAct 5Blighted CryptHeart of the Blight"])
+				assert.is_false(build.configTab.defaultState["questInterlude 2Khari CrossingMolten Shrine"])
+				assert.is_false(build.configTab.defaultState["questInterlude 3Kriar VillageLythara"])
+			end)
 		end)
 	end)
 end)
