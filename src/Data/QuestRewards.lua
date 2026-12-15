@@ -251,22 +251,62 @@ return {
 	},
 	{
 		["Act"] = 5,
-		["Description"] = "Interlude 1",
-		["Area"] = "Wolvenhold",
-		["Info"] = "Oswin",
+		["Description"] = "Act 5",
+		["Area"] = "The Cisterns",
+		["Info"] = "Restoring the Supply",
+		["Stat"] = "5% increased maximum Life",
+		["AreaLevel"] = 55,
+		["passiveHash"] = 48343,
+		["useConfig"] = true
+	},
+	{
+		["Act"] = 5,
+		["Description"] = "Act 5",
+		["Area"] = "The Grand Arena",
+		["Info"] = "Thrax",
 		["Stat"] = "+2 Weapon Set Passive Skill Points",
 		["questPoints"] = 2,
-		["AreaLevel"] = 64,
+		["AreaLevel"] = 56,
 		["useConfig"] = false
 	},
 	{
 		["Act"] = 5,
-		["Description"] = "Interlude 2",
-		["Area"] = "Khari Bazaar",
-		["Info"] = "Clearing The Way",
+		["Description"] = "Act 5",
+		["Area"] = "Blighted Crypt",
+		["Info"] = "Heart of the Blight",
+		["Stat"] = "+40 to Spirit",
+		["AreaLevel"] = 58,
+		["passiveHash"] = 55625,
+		["useConfig"] = true
+	},
+	{
+		["Act"] = 5,
+		["Description"] = "Act 5",
+		["Area"] = "Den of Pleasure",
+		["Info"] = "Armando",
 		["Stat"] = "+2 Weapon Set Passive Skill Points",
 		["questPoints"] = 2,
-		["AreaLevel"] = 61,
+		["AreaLevel"] = 59,
+		["useConfig"] = false
+	},
+	{
+		["Act"] = 6,
+		["Description"] = "Act 6",
+		["Area"] = "Oriana's Dream",
+		["Info"] = "Oriana, the Fractured",
+		["Stat"] = "+2 Weapon Set Passive Skill Points",
+		["questPoints"] = 2,
+		["AreaLevel"] = 63,
+		["useConfig"] = false
+	},
+	{
+		["Act"] = 6,
+		["Description"] = "Act 6",
+		["Area"] = "Nexus of Nightmare",
+		["Info"] = "Doryani",
+		["Stat"] = "+2 Weapon Set Passive Skill Points",
+		["questPoints"] = 2,
+		["AreaLevel"] = 64,
 		["useConfig"] = false
 	},
 	{
@@ -276,6 +316,7 @@ return {
 		["Info"] = "Molten Shrine",
 		["Stat"] = "5% increased maximum Life",
 		["AreaLevel"] = 61,
+		["defaultState"] = false,
 		["useConfig"] = true
 	},
 	{
@@ -302,26 +343,7 @@ return {
 		["Info"] = "Lythara",
 		["Stat"] = "+40 to Spirit",
 		["AreaLevel"] = 61,
+		["defaultState"] = false,
 		["useConfig"] = true
-	},
-	{
-		["Act"] = 5,
-		["Description"] = "Interlude 3",
-		["Area"] = "Howling Caves",
-		["Info"] = "Abominable Yeti",
-		["Stat"] = "+2 Weapon Set Passive Skill Points",
-		["questPoints"] = 2,
-		["AreaLevel"] = 62,
-		["useConfig"] = false
-	},
-	{
-		["Act"] = 6,
-		["Description"] = "Epilog",
-		["Area"] = "Kingsmarch",
-		["Info"] = "Siege Of Oriath",
-		["Stat"] = "+2 Weapon Set Passive Skill Points",
-		["questPoints"] = 2,
-		["AreaLevel"] = 62,
-		["useConfig"] = false
 	},
 }
