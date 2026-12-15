@@ -213,6 +213,85 @@ describe("ImportTab", function()
 		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
 		assert.are.equals("Metadata/Items/Rings/FourRing13c", ring.base.id)
 	end)
+
+	it("sets resistance penalty from estimated campaign Act on character import", function()
+		local function collectTreeHashes(count)
+			local startId = build.spec.tree.classes[build.spec.tree.classNameMap.Witch].startNodeId
+			local visited = { [startId] = true }
+			local queue = { build.spec.nodes[startId] }
+			local out = { }
+			local head = 1
+			while head <= #queue and #out < count do
+				local cur = queue[head]
+				head = head + 1
+				for _, linked in ipairs(cur.linked or { }) do
+					if not visited[linked.id] and not linked.ascendancyName and not linked.isOnlyImage and linked.type ~= "ClassStart" and linked.type ~= "AscendClassStart" and linked.type ~= "Socket" then
+						visited[linked.id] = true
+						table.insert(out, linked.id)
+						table.insert(queue, linked)
+						if #out >= count then
+							break
+						end
+					end
+				end
+			end
+			return out
+		end
+
+		build.importTab:ImportPassiveTreeAndJewels({
+			name = "Act 1 Import Test",
+			class = "Witch2",
+			league = "Conquerors of Wraeclast",
+			level = 10,
+			jewels = { },
+			passives = {
+				hashes = { },
+				specialisations = { },
+				skill_overrides = { },
+				jewel_data = { },
+				quest_stats = { },
+			},
+		})
+		assert.are.equals("Act 1", build.Act)
+		assert.are.equals(1, build.configTab.varControls["resistancePenalty"].selIndex)
+		assert.are.equals(0, build.configTab.input.resistancePenalty)
+
+		build.importTab:ImportPassiveTreeAndJewels({
+			name = "Act 3 Import Test",
+			class = "Witch2",
+			league = "Conquerors of Wraeclast",
+			level = 42,
+			jewels = { },
+			passives = {
+				hashes = collectTreeHashes(45),
+				specialisations = { },
+				skill_overrides = { },
+				jewel_data = { },
+				quest_stats = { },
+			},
+		})
+		assert.are.equals("Act 3", build.Act)
+		assert.are.equals(3, build.configTab.varControls["resistancePenalty"].selIndex)
+		assert.are.equals(-20, build.configTab.input.resistancePenalty)
+
+		build.importTab:ImportPassiveTreeAndJewels({
+			name = "Endgame Import Test",
+			class = "Witch2",
+			league = "Conquerors of Wraeclast",
+			level = 90,
+			jewels = { },
+			passives = {
+				hashes = collectTreeHashes(90),
+				specialisations = { },
+				skill_overrides = { },
+				jewel_data = { },
+				quest_stats = { },
+			},
+		})
+		assert.are.equals("Endgame", build.Act)
+		assert.are.equals(7, build.configTab.varControls["resistancePenalty"].selIndex)
+		assert.are.equals(-60, build.configTab.input.resistancePenalty)
+	end)
 end)
 
 describe("ImportTab BuildPlanner export option", function()
