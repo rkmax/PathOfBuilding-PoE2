@@ -399,4 +399,59 @@ describe("ImportTab quest reward import", function()
 		runCallback("OnFrame")
 		assert.is_false(build.configTab.varControls.configBossFaceBroken.shown())
 	end)
+
+	it("imports 1.0 quest rewards from hidden passive hashes when quest_stats omits them", function()
+		build.importTab:ImportQuestRewardConfig(
+			{ "30 [BrokenFace|Broken Boss Faces]" },
+			{ 34570, 46213, 17386, 49308, 14354, 49123 }
+		)
+		local input = build.configTab.input
+
+		assert.is_true(input[(findQuest("Beira"))])
+		assert.is_true(input[(findQuest("King In The Mists"))])
+		assert.is_true(input[(findQuest("Candlemass"))])
+		assert.is_true(input[(findQuest("Sisters of Garukhan Shrine"))])
+		assert.is_true(input[(findQuest("Ignagduk"))])
+		assert.is_true(input[(findQuest("Blackjaw"))])
+		assert.is_false(input[(findQuest("Lythara"))])
+		assert.are.equals(30, build.configTab.placeholder.configBossFaceBroken)
+	end)
+
+	it("preserves manual choice quest selections when 1.0 passive hash is present without stat text", function()
+		local medallionVar, medallion = findQuest("Medallion")
+		local venomVar, venom = findQuest("Venom Draught")
+		build.configTab.input[medallionVar] = medallion.Options[2]
+		build.configTab.input[venomVar] = venom.Options[3]
+
+		build.importTab:ImportQuestRewardConfig(
+			{ "30 [BrokenFace|Broken Boss Faces]" },
+			{ 22820 }
+		)
+
+		assert.are.equals(medallion.Options[2], build.configTab.input[medallionVar])
+		assert.are.equals("None", build.configTab.input[venomVar])
+	end)
+
+	it("passes passive hashes to ImportQuestRewardConfig during ImportPassiveTreeAndJewels", function()
+		build.importTab:ImportPassiveTreeAndJewels({
+			name = "Quest Hash Import Test",
+			class = "Witch",
+			league = "Conquerors of Wraeclast",
+			level = 42,
+			jewels = { },
+			passives = {
+				hashes = { 34570, 46213, 14354 },
+				specialisations = { },
+				skill_overrides = { },
+				jewel_data = { },
+				quest_stats = { "30 [BrokenFace|Broken Boss Faces]" },
+			},
+		})
+		local input = build.configTab.input
+
+		assert.is_true(input[(findQuest("Beira"))])
+		assert.is_true(input[(findQuest("King In The Mists"))])
+		assert.is_true(input[(findQuest("Ignagduk"))])
+		assert.is_false(input[(findQuest("Candlemass"))])
+	end)
 end)

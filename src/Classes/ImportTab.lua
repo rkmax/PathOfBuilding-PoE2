@@ -826,8 +826,13 @@ function ImportTabClass:DownloadItems()
 	end)
 end
 
-function ImportTabClass:ImportQuestRewardConfig(questStats)
+function ImportTabClass:ImportQuestRewardConfig(questStats, passiveHashes)
 	local configTab = self.build.configTab
+
+	local hashSet = {}
+	for _, hash in ipairs(passiveHashes or {}) do
+		hashSet[hash] = true
+	end
 
 	-- Reduce a stat line to a numberless key + value (e.g. "+30 to [Spirit|Spirit]" -> "+# to spirit", 30)
 	local function statKey(text)
@@ -837,7 +842,7 @@ function ImportTabClass:ImportQuestRewardConfig(questStats)
 
 	local statTotals = {}
 	local updated = false
-	for _, stat in ipairs(questStats) do
+	for _, stat in ipairs(questStats or {}) do
 		local key, value = statKey(stat)
 		if key == "# broken boss faces" then
 			if configTab.placeholder.configBossFaceBroken ~= value then
@@ -894,19 +899,27 @@ function ImportTabClass:ImportQuestRewardConfig(questStats)
 	for _, quest in ipairs(data.questRewards) do
 		if quest.useConfig == true then
 			local var = "quest" .. quest.Description .. quest.Area .. quest.Info
+			local hasHash = quest.passiveHash and hashSet[quest.passiveHash] or false
 			if quest.Stat then
-				local matches = resolved[quest.Info] or matchQuest(splitLine(quest.Stat))
+				local matches = hasHash or resolved[quest.Info] or matchQuest(splitLine(quest.Stat))
 				if configTab.input[var] ~= matches then
 					configTab.input[var] = matches
 					updated = true
 				end
 			elseif quest.Options then
 				local selected = configTab.defaultState[var] or "None"
+				local matchedStat = false
 				for _, option in ipairs(quest.Options) do
 					if matchQuest(splitLine(option)) then
 						selected = option
+						matchedStat = true
 						break
 					end
+				end
+				-- 1.0 API reports choice quest completion via passive hash without the chosen option,
+				-- so keep the user's manual selection on re-import instead of resetting it to None.
+				if not matchedStat and hasHash and configTab.input[var] and configTab.input[var] ~= "None" then
+					selected = configTab.input[var]
 				end
 				if configTab.input[var] ~= selected then
 					configTab.input[var] = selected
@@ -993,7 +1006,7 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	end
 
 	self.build.spec:AddUndoState()
-	self:ImportQuestRewardConfig(charPassiveData.quest_stats)
+	self:ImportQuestRewardConfig(charPassiveData.quest_stats, charPassiveData.hashes)
 	if not self.lastLeague then
 		self.lastLeague = charSelectLeague and charSelectLeague:GetSelValueByKey("league")
 	end
