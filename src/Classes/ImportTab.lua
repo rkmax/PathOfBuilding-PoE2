@@ -1004,11 +1004,15 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	self.build:EstimatePlayerProgress()
 	local resistancePenaltyIndex = 7
 	if self.build.Act then -- Estimate resistance penalty setting based on act progression estimate
-		if type(self.build.Act) == "string" and self.build.Act == "Endgame" then resistancePenaltyIndex = 7
-		elseif type(self.build.Act) == "number" then
-			if self.build.Act > 6 then resistancePenaltyIndex = 7
-			elseif self.build.Act < 1 then resistancePenaltyIndex = 1
-			else resistancePenaltyIndex = self.build.Act end
+		if self.build.Act == "Endgame" then
+			resistancePenaltyIndex = 7
+		else
+			local actNum = type(self.build.Act) == "number" and self.build.Act or tonumber(tostring(self.build.Act):match("^Act (%d+)$"))
+			if actNum then
+				if actNum > 6 then resistancePenaltyIndex = 7
+				elseif actNum < 1 then resistancePenaltyIndex = 1
+				else resistancePenaltyIndex = actNum end
+			end
 		end
 	end
 	self.build.configTab.varControls["resistancePenalty"]:SetSel(resistancePenaltyIndex)
