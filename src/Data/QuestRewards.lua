@@ -6,6 +6,7 @@ return {
 		["Info"] = "Beira",
 		["Stat"] = "+10% to Cold Resistance",
 		["AreaLevel"] = 2,
+		["passiveHash"] = 34570,
 		["useConfig"] = true
 	},
 	{
@@ -25,6 +26,7 @@ return {
 		["Info"] = "King In The Mists",
 		["Stat"] = "+30 to Spirit",
 		["AreaLevel"] = 11,
+		["passiveHash"] = 46213,
 		["useConfig"] = true
 	},
 	{
@@ -44,6 +46,7 @@ return {
 		["Info"] = "Candlemass",
 		["Stat"] = "+20 to maximum Life",
 		["AreaLevel"] = 15,
+		["passiveHash"] = 17386,
 		["useConfig"] = true
 	},
 	{
@@ -66,6 +69,7 @@ return {
 			"30% increased Charm Effect Duration\n\t+1 Charm Slot",
 		},
 		["AreaLevel"] = 26,
+		["passiveHash"] = 22820,
 		["useConfig"] = true
 	},
 	{
@@ -85,6 +89,7 @@ return {
 		["Info"] = "Sisters of Garukhan Shrine",
 		["Stat"] = "+10% to Lightning Resistance",
 		["AreaLevel"] = 30,
+		["passiveHash"] = 49308,
 		["useConfig"] = true
 	},
 	{
@@ -104,6 +109,7 @@ return {
 		["Info"] = "Ignagduk",
 		["Stat"] = "+30 to Spirit",
 		["AreaLevel"] = 36,
+		["passiveHash"] = 14354,
 		["useConfig"] = true
 	},
 	{
@@ -117,6 +123,7 @@ return {
 			"25% increased Mana Regeneration Rate",
 		},
 		["AreaLevel"] = 35,
+		["passiveHash"] = 52660,
 		["useConfig"] = true
 	},
 	{
@@ -126,6 +133,7 @@ return {
 		["Info"] = "Blackjaw",
 		["Stat"] = "+10% to Fire Resistance",
 		["AreaLevel"] = 37,
+		["passiveHash"] = 49123,
 		["useConfig"] = true
 	},
 	{
@@ -155,6 +163,7 @@ return {
 		["Info"] = "Silent Hall",
 		["Stat"] = "5% increased Maximum Mana",
 		["AreaLevel"] = 51,
+		["passiveHash"] = 9654,
 		["useConfig"] = true
 	},
 	{
@@ -167,6 +176,11 @@ return {
 			"+15% of Armour also applies to Elemental Damage\n\tGain Deflection Rating equal to 12% of Evasion Rating\n\t12% faster start of Energy Shield Recharge",
 		},
 		["AreaLevel"] = 51,
+		["passiveHash"] = 61963,
+		["optionHashes"] = {
+			[53541] = 1,
+			[28333] = 2,
+		},
 		["useConfig"] = true
 	},
 	{
@@ -179,6 +193,7 @@ return {
 			"+5% to Lightning Resistance",
 		},
 		["AreaLevel"] = 52,
+		["passiveHash"] = 30762,
 		["useConfig"] = true
 	},
 	{
@@ -191,6 +206,7 @@ return {
 			"+5% to Cold Resistance",
 		},
 		["AreaLevel"] = 52,
+		["passiveHash"] = 61559,
 		["useConfig"] = true
 	},
 	{
@@ -203,6 +219,7 @@ return {
 			"+5% to Fire Resistance",
 		},
 		["AreaLevel"] = 52,
+		["passiveHash"] = 7855,
 		["useConfig"] = true
 	},
 	{
@@ -225,6 +242,11 @@ return {
 			"30% increased Mana Recovery from Flasks",
 		},
 		["AreaLevel"] = 51,
+		["passiveHash"] = 64768,
+		["optionHashes"] = {
+			[37114] = 1,
+			[57480] = 2,
+		},
 		["useConfig"] = true
 	},
 	{
