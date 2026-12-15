@@ -908,17 +908,28 @@ function ImportTabClass:ImportQuestRewardConfig(questStats, passiveHashes)
 				end
 			elseif quest.Options then
 				local selected = configTab.defaultState[var] or "None"
-				local matchedStat = false
-				for _, option in ipairs(quest.Options) do
-					if matchQuest(splitLine(option)) then
-						selected = option
-						matchedStat = true
-						break
+				local matchedOption = false
+				if quest.optionHashes then
+					for optHash, optIdx in pairs(quest.optionHashes) do
+						if hashSet[optHash] and quest.Options[optIdx] then
+							selected = quest.Options[optIdx]
+							matchedOption = true
+							break
+						end
+					end
+				end
+				if not matchedOption then
+					for _, option in ipairs(quest.Options) do
+						if matchQuest(splitLine(option)) then
+							selected = option
+							matchedOption = true
+							break
+						end
 					end
 				end
 				-- 1.0 API reports choice quest completion via passive hash without the chosen option,
 				-- so keep the user's manual selection on re-import instead of resetting it to None.
-				if not matchedStat and hasHash and configTab.input[var] and configTab.input[var] ~= "None" then
+				if not matchedOption and hasHash and configTab.input[var] and configTab.input[var] ~= "None" then
 					selected = configTab.input[var]
 				end
 				if configTab.input[var] ~= selected then

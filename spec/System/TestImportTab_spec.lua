@@ -454,4 +454,23 @@ describe("ImportTab quest reward import", function()
 		assert.is_true(input[(findQuest("Ignagduk"))])
 		assert.is_false(input[(findQuest("Candlemass"))])
 	end)
+
+	it("imports Act 4 quest rewards and option-specific hashes", function()
+		local tribalVar, tribal = findQuest("Tribal Medicine")
+		local justiceVar, justice = findQuest("Goddess of Justice")
+		local tawhoaVar, tawhoa = findQuest("Tawhoa's Test")
+		build.configTab.input[tawhoaVar] = tawhoa.Options[1]
+
+		build.importTab:ImportQuestRewardConfig(
+			{ },
+			{ 9654, 28333, 57480, 30762 }
+		)
+		local input = build.configTab.input
+
+		assert.is_true(input[(findQuest("Silent Hall"))])
+		assert.are.equals(tribal.Options[2], input[tribalVar])
+		assert.are.equals(justice.Options[2], input[justiceVar])
+		assert.are.equals(tawhoa.Options[1], input[tawhoaVar])
+		assert.are.equals("None", input[(findQuest("Tasalio's Test"))])
+	end)
 end)

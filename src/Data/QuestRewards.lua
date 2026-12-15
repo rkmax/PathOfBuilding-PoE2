@@ -163,6 +163,7 @@ return {
 		["Info"] = "Silent Hall",
 		["Stat"] = "5% increased Maximum Mana",
 		["AreaLevel"] = 51,
+		["passiveHash"] = 9654,
 		["useConfig"] = true
 	},
 	{
@@ -175,6 +176,11 @@ return {
 			"+15% of Armour also applies to Elemental Damage\n\tGain Deflection Rating equal to 12% of Evasion Rating\n\t12% faster start of Energy Shield Recharge",
 		},
 		["AreaLevel"] = 51,
+		["passiveHash"] = 61963,
+		["optionHashes"] = {
+			[53541] = 1,
+			[28333] = 2,
+		},
 		["useConfig"] = true
 	},
 	{
@@ -187,6 +193,7 @@ return {
 			"+5% to Lightning Resistance",
 		},
 		["AreaLevel"] = 52,
+		["passiveHash"] = 30762,
 		["useConfig"] = true
 	},
 	{
@@ -199,6 +206,7 @@ return {
 			"+5% to Cold Resistance",
 		},
 		["AreaLevel"] = 52,
+		["passiveHash"] = 61559,
 		["useConfig"] = true
 	},
 	{
@@ -211,6 +219,7 @@ return {
 			"+5% to Fire Resistance",
 		},
 		["AreaLevel"] = 52,
+		["passiveHash"] = 7855,
 		["useConfig"] = true
 	},
 	{
@@ -233,6 +242,11 @@ return {
 			"30% increased Mana Recovery from Flasks",
 		},
 		["AreaLevel"] = 51,
+		["passiveHash"] = 64768,
+		["optionHashes"] = {
+			[37114] = 1,
+			[57480] = 2,
+		},
 		["useConfig"] = true
 	},
 	{
